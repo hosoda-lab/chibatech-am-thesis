@@ -1,7 +1,7 @@
 % -*- coding: utf-8; mode: latex; -*-
 %
 % 卒論修論LaTeXクラスファイル
-% https://...
+% https://github.com/hosoda-lab/chibatech-am-thesis
 %
 % Copyright (C) 2026 Masamichi Hosoda.
 % All rights reserved.
@@ -36,7 +36,7 @@
 % をベースに設定の追加変更を行った。
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{chibatech-am-thesis}[2026/12/02 ChibaTech AM thesis class]
+\ProvidesClass{chibatech-am-thesis}[2026/12/03 ChibaTech AM thesis class]
 
 %%
 %% エンジン判定

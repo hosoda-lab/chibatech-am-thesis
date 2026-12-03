@@ -1,7 +1,7 @@
 % -*- coding: utf-8; mode: latex; -*-
 %
 % 卒論概要LaTeXクラスファイル
-% https://...
+% https://github.com/hosoda-lab/chibatech-am-thesis
 %
 % Copyright (C) 2026 Masamichi Hosoda.
 % All rights reserved.
@@ -37,7 +37,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{chibatech-am-extabst}
-              [2026/12/01 ChibaTech AM extended abstract class]
+              [2026/12/03 ChibaTech AM extended abstract class]
 
 %%
 %% エンジン判定
