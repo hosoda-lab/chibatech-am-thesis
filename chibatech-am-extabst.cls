@@ -37,7 +37,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{chibatech-am-extabst}
-              [2026/12/03 ChibaTech AM extended abstract class]
+              [2026/12/09 ChibaTech AM extended abstract class]
 
 %%
 %% エンジン判定
@@ -464,6 +464,20 @@
   \endlist
   \jlreq@oldfontcommand@disable
 }
+
+%%
+%% ipsjunsrt.bst対策
+%%
+
+% From ipsj.cls for ipsjunsrt.bst
+\def\：{\nobreak\protect\makebox[1\zw][l]{：}\ignorespaces}
+\def\refdatej#1{\normalfont （参照{#1}）\<}
+\def\refdatee#1{\normalfont (accessed {#1})}
+% For ipsjunsrt.bst
+\def\urlj#1{%
+\normalfont 入手先$\langle$\nobreak{#1}\nobreak$\rangle$}
+\def\urle#1{%
+\normalfont available from $\langle$\nobreak{#1}\nobreak$\rangle$}
 
 %%
 %% TODO
