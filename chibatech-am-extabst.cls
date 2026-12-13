@@ -37,7 +37,7 @@
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{chibatech-am-extabst}
-              [2026/12/09 ChibaTech AM extended abstract class]
+              [2026/12/13 ChibaTech AM extended abstract class]
 
 %%
 %% エンジン判定
