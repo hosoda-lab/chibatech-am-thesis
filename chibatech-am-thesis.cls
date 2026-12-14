@@ -380,14 +380,37 @@
 %% 参考文献
 %%
 
+%
+% 本文フォント設定のまま変更しないが、本文がデフォルトとは違うサイズなので、
+% そのままだと行長が字幅の整数倍になっておらず最終行の和文がズレる。
+% ズレを防止するため行長を字幅の整数倍にする。
+%
+
+%
+% FIT向けLaTeXクラスファイル
+% https://github.com/trueroad/FITpaper-class
+% を改変
+%
+% 参考文献の行長を字幅の整数倍にする
+% https://gist.github.com/trueroad/80630e95df5af0234e36270b019e6458
+% を改変
+%
 \renewenvironment{thebibliography}[1]{%
   \jlreq@oldfontcommand@enable
-  \chapter*{\refname}% 変更：section* -> chapter*
+  \chapter*{\refname}% 変更
   \addcontentsline{toc}{chapter}{\refname}% 追加：目次に出す
   \@mkboth{\refname}{\refname}%
   \list{\@biblabel{\@arabic\c@enumiv}}%
       {\settowidth\labelwidth{\@biblabel{#1}}%
-      \labelsep=1\jlreq@zw
+      \@tempdima\linewidth
+      \advance\@tempdima-\labelwidth
+      \advance\@tempdima-\labelsep
+      \@tempdimb\@tempdima
+      \@tempdimc 1\zw
+      \divide\@tempdima\@tempdimc
+      \multiply\@tempdima\@tempdimc
+      \advance\@tempdimb-\@tempdima
+      \advance\labelsep\@tempdimb
       \leftmargin\labelwidth
       \advance\leftmargin\labelsep
       \itemindent=0pt
@@ -401,7 +424,8 @@
   \widowpenalty4000%
   \sfcode`\.\@m
 }{%
-  \def\@noitemerr{\@latex@warning{Empty~`thebibliography'~environment}}%
+  \def\@noitemerr
+    {\@latex@warning{Empty `thebibliography' environment}}%
   \endlist
   \jlreq@oldfontcommand@disable
 }
