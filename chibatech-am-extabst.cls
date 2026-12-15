@@ -189,23 +189,86 @@
 %%
 
 %
+% LuaLaTeXでいずれかのフォント設定する場合はfontspecを読み込む
+%
+\ifLuaTeX
+  \if@fitclass@no@ja@font
+    \if@fitclass@no@lgc@font
+      \if@fitclass@no@math@font
+        % いずれのフォントも設定しないので読み込まない
+      \else
+        \RequirePackage[no-math]{fontspec}
+      \fi
+    \else
+      \RequirePackage[no-math]{fontspec}
+    \fi
+  \else
+    \RequirePackage[no-math]{fontspec}
+  \fi
+\fi
+
+%
 % 和文フォント設定
 %
 \if@fitclass@no@ja@font
 \else
 
 \ifLuaTeX
-% LuaTeX-jaを使う
-% （LuaLaTeXを使っていればjlreq.clsが自動的にロードする）
+%
+% LuaLaTeX 用和文フォント設定
+%
+
+% LuaTeX-ja を使う
+% （LuaLaTeX を使っていれば jlreq.cls が自動的にロードする）
 % haranoaji: 和文フォントは原ノ味フォントを使う
 % deluxe:    複数のウェイトを使う
 % match:     欧文フォントのファミリ指定と連動させる
-% nfss-only: luatexja-fontspecを使わない（メモリ・時間節約）
-% jfm_...:   JFMはjlreqのものを使う
+% nfss-only: luatexja-fontspec を使わない（メモリ・時間節約）
+% jfm_...:   JFM は jlreq のものを使う
 %
 \RequirePackage[haranoaji,deluxe,match,nfssonly,%
   jfm_yoko=jlreq,jfm_tate=jlreqv]{luatexja-preset}
+
 \fi
+
+\fi
+
+%
+% 欧文 (LGC) フォント設定
+%
+\if@fitclass@no@lgc@font
+\else
+
+\ifLuaTeX
+
+%
+% LuaLaTeX 用欧文フォント設定
+%
+% ここでは和欧文ファミリ連動の考慮はしない。
+% 和文フォント設定時に luatexja-preset または luatexja-fontspec に対して
+% match オプションを使うなどの必要がある。
+%
+% セリフフォントは STIX 2 を使用
+% サンセリフフォント、等幅フォントは TeX Gyre を使用
+% 和文と同サイズだと小さく見えるため 5% 拡大
+%
+\setmainfont[Scale=1.05]{STIX Two Text}
+\setsansfont[Scale=1.05]{TeX Gyre Heros}
+\setmonofont[Scale=1.05]{TeX Gyre Cursor}
+
+\else\ifptex
+
+%
+% (u)pLaTeX 用欧文フォント設定
+%
+% TeX Gyre を使用
+%
+\RequirePackage[T1]{fontenc}
+\RequirePackage{tgtermes}% TeX Gyre Termes
+\RequirePackage{tgheros}%  TeX Gyre Hereos
+\RequirePackage{tgcursor}% TeX Gyre Cursor
+
+\fi\fi
 
 \fi
 
@@ -218,12 +281,11 @@
 \ifLuaTeX
 
 %
-% LuaLaTeX用数式フォント設定
+% LuaLaTeX 用数式フォント設定
 %
-% 数式フォントはSTIX 2を使用
-% 和文と同サイズだと小さく見えるため5 %拡大
+% 数式フォントは STIX 2 を使用
+% 和文と同サイズだと小さく見えるため 5% 拡大
 %
-\RequirePackage[no-math]{fontspec}
 \RequirePackage{amsmath}
 \RequirePackage{unicode-math}
 \unimathsetup{math-style=ISO,bold-style=ISO}
@@ -232,49 +294,12 @@
 \else\ifptex
 
 %
-% (u)pLaTeX用数式フォント設定
+% (u)pLaTeX 用数式フォント設定
 %
 % newtx を使用
 %
 \RequirePackage{amsmath}
 \RequirePackage{newtxmath}
-
-\fi\fi
-
-\fi
-
-%
-% 欧文(LGC)フォント設定
-%
-\if@fitclass@no@lgc@font
-\else
-
-\ifLuaTeX
-
-%
-% ここでは和欧文ファミリ連動の考慮はしない。
-% 和文フォント設定時にluatexja-presetまたはluatexja-fontspecに対して
-% matchオプションを使うなどの必要がある。
-%
-% セリフフォントはSTIX 2を使用
-% サンセリフフォント、等幅フォントはTeX Gyreを使用
-% 和文と同サイズだと小さく見えるため5 %拡大
-%
-\RequirePackage[no-math]{fontspec}
-\setmainfont[Scale=1.05]{STIX Two Text}
-\setsansfont[Scale=1.05]{TeX Gyre Heros}
-\setmonofont[Scale=1.05]{TeX Gyre Cursor}
-
-\else\ifptex
-
-%
-% (u)pLaTeX用欧文フォント設定
-%
-% TeX Gyreを使用
-%
-\renewcommand{\rmdefault}{qtm}% TeX Gyre Termes
-\renewcommand{\sfdefault}{qhv}% TeX Gyre Hereos
-\renewcommand{\ttdefault}{qcr}% TeX Gyre Cursor
 
 \fi\fi
 
