@@ -36,7 +36,7 @@
 % をベースに設定の追加変更を行った。
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{chibatech-am-thesis}[2026/12/13 ChibaTech AM thesis class]
+\ProvidesClass{chibatech-am-thesis}[2026/12/15 ChibaTech AM thesis class]
 
 %%
 %% エンジン判定
