@@ -289,15 +289,19 @@
   \begin{titlepage}
     \centering
         {\large \chibatechamthesis@thesistype\\}  % 論文種別
-        \vspace{7.5\zh}
-        {\Huge \chibatechamthesis@title\\}  % タイトル
-        \vspace{10\zh}
-        {\large%
-          千葉工業大学\quad 先進工学部\quad 知能メディア工学科\\
-          \vspace{.75\zh}\chibatechamthesis@author\\  % 著者
-          \vspace{7.5\zh}指導教員\quad\chibatechamthesis@advisor\\
-          \vspace{2.5\zh}提出日\quad\chibatechamthesis@date
-        }
+        \begin{minipage}[c][9.5cm][c]{\textwidth}
+          \centering
+          {\Huge \chibatechamthesis@title\\}  % タイトル
+        \end{minipage}
+        \begin{minipage}[c][10cm][c]{\textwidth}
+          \centering
+              {\large%
+                千葉工業大学\quad 先進工学部\quad 知能メディア工学科\\
+                \vspace{.75\zh}\chibatechamthesis@author\\  % 著者
+                \vspace{7.5\zh}指導教員\quad\chibatechamthesis@advisor\\
+                \vspace{2.5\zh}提出日\quad\chibatechamthesis@date
+              }
+        \end{minipage}
   \end{titlepage}
 
   \if@chibatechamthesis@openright \cleardoublepage \else \clearpage \fi
