@@ -279,29 +279,118 @@
 %% タイトル設定
 %%
 
+\RequirePackage{tikz}
 \RequirePackage{tcolorbox}
 
 \renewcommand\maketitle{%
   \@maketitle%
 }
 
+% #1: アンカー, #2: フォント指定, #3/#4: x/y座標, #5: 文字列
+\newcommand{\chibatechamthesis@CoverText}[5]{%
+  \node[anchor=#1,align=center,inner sep=0pt,font=#2] at
+    ([xshift=#3mm,yshift=-#4mm]current page.north west) {#5};%
+}
+\newcommand{\chibatechamthesis@CoverRule}[4]{%
+  \draw[line width=#4]
+    ([xshift=#2mm,yshift=-#1mm]current page.north west) --
+    ([xshift=#3mm,yshift=-#1mm]current page.north west);%
+}
+
+\newcommand{\chibatechamthesis@MakeCover}{%
+  \thispagestyle{empty}%
+  \null% overlayだけでページが空と判定されないようにする
+  \begin{tikzpicture}[remember picture,overlay]
+    % 見出し
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{13bp}{17bp}\selectfont}{105}{41}{%
+      \chibatechamthesis@fiscalyear}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{22bp}{29bp}\selectfont}{105}{54}{%
+      \chibatechamthesis@thesistype}
+
+    % 研究題目・副題
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{30}{89}{%
+      研究題目}
+    \chibatechamthesis@CoverRule{94.5}{51}{180}{1pt}
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{34}{104.5}{（副題）}
+    \chibatechamthesis@CoverRule{107.3}{50}{180}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{115}{104.5}{%
+      \chibatechamthesis@subtitle}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{115.5}{89}{%
+      \chibatechamthesis@title}
+
+    % 学生・教員情報
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\fontsize{12bp}{16bp}\selectfont}{56}{181}{学生番号}
+    \chibatechamthesis@CoverRule{183.5}{77}{173}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{125}{181}{%
+      \chibatechamthesis@numid%
+      \ifx\chibatechamthesis@numidtwo\@undefined\else%
+      , \chibatechamthesis@numidtwo%
+      \fi}
+
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{56}{194}{氏　名}
+    \chibatechamthesis@CoverRule{196.2}{77}{173}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{125}{194}{%
+      \chibatechamthesis@author%
+      \ifx\chibatechamthesis@authortwo\@undefined\else%
+      ，\chibatechamthesis@authortwo%
+      \fi}
+
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{56}{207}{指導教員}
+    \chibatechamthesis@CoverRule{209.2}{77}{173}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{125}{207}{%
+      \chibatechamthesis@advisor}
+
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{56}{222}{担任教員}
+    \chibatechamthesis@CoverRule{222.5}{77}{173}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{125}{220.3}{%
+      \chibatechamthesis@classadvisor}
+    \chibatechamthesis@CoverRule{235.2}{77}{173}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{125}{233}{%
+      \chibatechamthesis@subclassadvisor}
+
+    \chibatechamthesis@CoverText{west}{%
+      \sffamily\fontsize{12bp}{16bp}\selectfont}{56}{248.5}{%
+      提出年月日}
+    \chibatechamthesis@CoverRule{249.2}{81}{172}{1pt}
+    \chibatechamthesis@CoverText{center}{%
+      \sffamily\gtfamily\mdseries%
+      \fontsize{12bp}{16bp}\selectfont}{126.5}{247}{%
+      2027年1月15日}
+  \end{tikzpicture}%
+}
+
 \def\@maketitle{%
   \begin{titlepage}
-    \centering
-        {\large \chibatechamthesis@thesistype\\}  % 論文種別
-        \begin{minipage}[c][9.5cm][c]{\textwidth}
-          \centering
-          {\Huge \chibatechamthesis@title\\}  % タイトル
-        \end{minipage}
-        \begin{minipage}[c][10cm][c]{\textwidth}
-          \centering
-              {\large%
-                千葉工業大学\quad 先進工学部\quad 知能メディア工学科\\
-                \vspace{.75\zh}\chibatechamthesis@author\\  % 著者
-                \vspace{7.5\zh}指導教員\quad\chibatechamthesis@advisor\\
-                \vspace{2.5\zh}提出日\quad\chibatechamthesis@date
-              }
-        \end{minipage}
+    \chibatechamthesis@MakeCover
   \end{titlepage}
 
   \if@chibatechamthesis@openright \cleardoublepage \else \clearpage \fi
@@ -317,7 +406,12 @@
       {\Huge \chibatechamthesis@abstracttitle}\\  % 概要用タイトル
       {\large%
         \vspace{.75\zh}
-        \chibatechamthesis@author\\  % 著者
+        \chibatechamthesis@numid
+        \hspace{1\zw}\chibatechamthesis@author%
+        \ifx\chibatechamthesis@numidtwo\@undefined\else%
+        ，\chibatechamthesis@numidtwo
+        \hspace{1\zw}\chibatechamthesis@authortwo%
+        \fi \\  % 著者
         \vspace{.75\zh}
       }
     }
@@ -335,17 +429,29 @@
   \setcounter{page}{1}
 }
 
+% 年度設定
+\newcommand{\fiscalyear}[1]{\def\chibatechamthesis@fiscalyear{#1}}
 % 論文種別設定
 \newcommand{\thesistype}[1]{\def\chibatechamthesis@thesistype{#1}}
-% 表紙用タイトル設定
+% 研究題目（表紙用）設定
 \renewcommand{\title}[1]{\def\chibatechamthesis@title{#1}}
-% 著者設定
+% 副題（表紙用）設定
+\newcommand{\subtitle}[1]{\def\chibatechamthesis@subtitle{#1}}
+% 学生番号設定
+\newcommand{\numid}[1]{\def\chibatechamthesis@numid{#1}}
+\newcommand{\numidtwo}[1]{\def\chibatechamthesis@numidtwo{#1}}
+% 氏名設定
 \renewcommand{\author}[1]{\def\chibatechamthesis@author{#1}}
+\newcommand{\authortwo}[1]{\def\chibatechamthesis@authortwo{#1}}
 % 指導教員設定
 \newcommand{\advisor}[1]{\def\chibatechamthesis@advisor{#1}}
+% 担任教員（正）設定
+\newcommand{\classadvisor}[1]{\def\chibatechamthesis@classadvisor{#1}}
+% 担任教員（副）設定
+\newcommand{\subclassadvisor}[1]{\def\chibatechamthesis@subclassadvisor{#1}}
 % 提出日設定
 \renewcommand{\date}[1]{\def\chibatechamthesis@date{#1}}
-% 概要用タイトル設定
+% タイトル（概要用）設定
 \newcommand{\abstracttitle}[1]{\def\chibatechamthesis@abstracttitle{#1}}
 
 %%
