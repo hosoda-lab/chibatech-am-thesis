@@ -384,7 +384,7 @@
     \chibatechamthesis@CoverText{center}{%
       \sffamily\gtfamily\mdseries%
       \fontsize{12bp}{16bp}\selectfont}{126.5}{247}{%
-      2027年1月15日}
+      \chibatechamthesis@date}
   \end{tikzpicture}%
 }
 
